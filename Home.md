@@ -1,0 +1,1 @@
+JobMon is a tool to help manage automated tasks.  It provides services for installing, scheduling, and monitoring of automated jobs. JobMon is built using Node.js so that it can run on Windows, Linux, or even Macs. 
