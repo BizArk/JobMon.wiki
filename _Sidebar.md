@@ -1,6 +1,5 @@
 * [JobMon API](JobMon-API)
     * [Installation](API-Install)
-    * [Use](API-Use)
 * [JobMon Dashboard](JobMon-Dashboard)
 * [JobMon Agent](JobMon-Agent)
 * [JobMon Scheduler](JobMon-Scheduler)
