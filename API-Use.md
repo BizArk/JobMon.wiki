@@ -3,11 +3,11 @@ The JobMon API is, in most cases, not intended to be used directly by your code.
 The JobMon API follows common REST principles. It has a strong naming convention, so if you are looking for a list of all the jobs, you would call `GET /api/jobs`, agents would be `GET /api/agents`, etc. To create a new job, you would call `POST /api/jobs` and send the necessary JSON in the body using the header `Content-Type=application/json`. To determine which JobMon entities support what HTTP methods, check out the individual sections.
 
 ## The JobMon Entities:
-* [Job](Job)
-* [Agent](Agent)
-* [Install](Install)
-* [Instance](Instance)
-* [Message](Message)
+* [Job](Job): an automated task
+* [Agent](Agent): a server that can run JobMon jobs
+* [Install](Install): a job that is installed on an agent.
+* [Instance](Instance): a running job.
+* [Message](Message): a logged message.
 
 ## Queries
 Each JobMon entity supports the ability to query it. Using the `GET /api/xxx` call, you can pass a [MongoDB JSON query object](https://docs.mongodb.com/manual/tutorial/query-documents/) in order to query the database. Pass this query using the `q=...` parameter (make sure you URL encode the JSON object). 
