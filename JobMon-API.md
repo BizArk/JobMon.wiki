@@ -3,14 +3,14 @@ JobMon is made up from the following documents:
 # [Job](Job)
 Represents an automated task in JobMon.
 
-# Agent
+# [Agent](Agent)
 Represents a server that can run JobMon jobs.
 
-# Install
+# [Install](Install)
 Represents a job that is installed on an agent. A job can be installed on many agents.
 
-# Instance
+# [Instance](Instance)
 Represents a running job. 
 
-# Message
+# [Message](Message)
 Represents a logged message.
