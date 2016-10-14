@@ -1,6 +1,6 @@
 JobMon is made up from the following documents:
 
-# Job
+# [Job](Job)
 Represents an automated task in JobMon.
 
 # Agent
