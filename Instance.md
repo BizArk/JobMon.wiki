@@ -11,6 +11,9 @@ An instance in JobMon represents a single execution of a job. Instances are requ
 ## `GET /api/instances`
 This will return a list of instances. Can be used with [[query parameters|JobMon-API#queries]].
 
+#### Possible Errors (status 400):
+* **QueryError:** Error returned by MongoDB due to a problem with the query.
+
 ## `POST /api/instances`
 Called by the agent to start the instance. Will return a 400 error if the instance cannot be created. Check the error message to determine the cause.
 
@@ -38,6 +41,7 @@ Adds a log message to the instance. Supported message fields: `logLevel`, `messa
 * **InstanceNotStarted:** Unable to log messages before the instance is started.
 * **InstanceCompleted:** Unable to log messages after the instance has completed.
 * **InvalidLogLevel:** Log levels must be in the enum ['Trace', 'Debug', 'Info', 'Warn', 'Error', 'Fatal']
+* **JobNotFound:** The job that the message is being logged to wasn't found.
 
 ## `PUT /api/instances/{instance._id}/complete`
 Must be the last call in the job after all log messages are sent. This acknowledges that the instance has been completed. The job should ensure this is called, even in the event the job exits due to an unexpected error. In C# or Java, you would wrap your code in a try..finally.
