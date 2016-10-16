@@ -2,6 +2,7 @@ An agent in JobMon represents a server that can run instances of JobMon jobs. Na
 
 ## Agent Schema
 
+* **_id:** The unique identifier for the document. Set by MongoDB.
 * **host:** The machine name of the host the agent is installed on. *STRING*, *REQUIRED*
 * **host_lower:** A lower case version of host for more efficient searches. This value must be unique. Set by JobMon. *STRING*, *REQUIRED*, *UNIQUE*
 * **hostDetails:** The details of a host, can include OS, memory, CPU, etc. *STRING*
