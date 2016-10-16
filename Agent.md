@@ -12,6 +12,9 @@ An agent in JobMon represents a server that can run instances of JobMon jobs. Na
 ## `GET /api/agents`
 This will return a list of agents. Can be used with [[query parameters|JobMon-API#queries]].
 
+#### Possible Errors (status 400):
+* **QueryError:** Error returned by MongoDB due to a problem with the query.
+
 ## `POST /api/agents`
 Registers an agent in JobMon. 
 
