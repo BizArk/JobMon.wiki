@@ -11,8 +11,14 @@ An install in JobMon represents a job that is installed on an agent. A job requi
 ## `GET /api/installs`
 This will return a list of installs. Can be used with [[query parameters|JobMon-API#queries]].
 
+#### Possible Errors (status 400):
+* **QueryError:** Error returned by MongoDB due to a problem with the query.
+
 ## `POST /api/installs`
 Installs the job on the agent. The actual installation won't occur until the JobMon scheduler attempts to start the job on that agent for the first time.
+
+#### Possible Errors (status 400):
+* **InvalidJob:** The job does not have a valid install file.
 
 ## `GET /api/installs/{install._id}`
 Gets the document for the requested install. 
