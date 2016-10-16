@@ -1,8 +1,16 @@
 The JobMon API is, in most cases, not intended to be used directly by your code. It is used by the [JobMon Dashboard](JobMon-Dashboard) which you can use to configure and monitor your jobs, the [JobMon Agent](JobMon-Agent) which is installed on any server you wish to run JobMon jobs, the [JobMon Scheduler](JobMon-Scheduler) which is used to identify when a job should be started and handles other necessary tasks for JobMon, and by the JobMon frameworks that you can reference in your code to make working with JobMon easier. If you do need to work directly with the JobMon API, this guide should help you understand it better.
 
-The JobMon API follows common REST principles. It has a strong naming convention, so if you are looking for a list of all the jobs, you would call `GET /api/jobs`, agents would be `GET /api/agents`, etc. To create a new job, you would call `POST /api/jobs` and send the necessary JSON in the body using the header `Content-Type=application/json`. To determine which JobMon entities support what HTTP methods, check out the individual sections.
+## The JobMon Entities:
+* [Job](Job): An automated task
+* [Agent](Agent): A server that can run JobMon jobs
+* [Install](Install): A job that is installed on an agent.
+* [Instance](Instance): A running job.
+* [Message](Message): A logged message.
 
-## The RESTful Verbs
+## RESTful Services
+The JobMon API follows common REST principles. It has a strong naming convention, so if you are looking for a list of all the jobs, you would call `GET /api/jobs`, agents would be `GET /api/agents`, etc. To determine which JobMon entities support what HTTP methods, check out the individual sections.
+
+#### HTTP Verbs
 In keeping with the HTTP nature of the JobMon RESTful interface, the JobMon API uses the following verbs: GET, POST, PUT, PATCH, and DELETE. Check with the individual entities (below) to see how each one uses the verbs, but here is some basics.
 
 * **GET:** Used to fetch data. No data is changed as a result of this call. It can be used to query or fetch a single instance.
@@ -11,12 +19,25 @@ In keeping with the HTTP nature of the JobMon RESTful interface, the JobMon API 
 * **PATCH:** Used to update individual fields in an existing document. 
 * **DELETE:** Used to remove an existing document.
 
-## The JobMon Entities:
-* [Job](Job): An automated task
-* [Agent](Agent): A server that can run JobMon jobs
-* [Install](Install): A job that is installed on an agent.
-* [Instance](Instance): A running job.
-* [Message](Message): A logged message.
+#### HTTP Status
+The JobMon API uses the HTTP status to indicate the success or failure of a particular API call.
+
+* **200 OK:** The API call succeeded. Check the body of the HTTP response for any expected data.
+* **201 Created:** The API call succeeded and a new document was created.
+* **204 No Content:** The API call succeeded. There is no content.
+* **400 Bad Request:** The API call failed. Check the body of the HTTP response for the specific error message.
+* **404 Not Found:** The requested document was not found.
+
+#### Error Messages
+When you receive a 400 Bad Request error, the HTTP body should contain a JSON object that explains the error. 
+
+    {
+      "message": "Something bad happened!",
+      "name": "MyBadError",
+      "code": "NativeCode"
+    }
+
+The message and name fields should be included in every error message. However, the code field is only included if the original error included some kind of native code. This can be important for debugging the actual original cause of an error.
 
 ## Queries
 Each JobMon entity supports the ability to query it. Using the `GET /api/xxx` call, you can pass a [MongoDB JSON query object](https://docs.mongodb.com/manual/tutorial/query-documents/) in order to query the database. Pass this query using the `q=...` parameter (make sure you URL encode the JSON object). 
