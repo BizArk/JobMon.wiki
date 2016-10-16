@@ -2,6 +2,7 @@ A job in JobMon represents an automated task. A job can be any task that can be 
 
 ## Job Schema
 
+* **_id:** The unique identifier for the document. Set by MongoDB.
 * **name:** Used by JobMon to identify a job. This field should not change between versions of the job. This field is not displayed. A GUID is recommended. *STRING*, *REQUIRED*, *UNIQUE*
 * **displayName:** The name that is displayed for this job. *STRING*, *REQUIRED*
 * **description:** A description of the job. *STRING*
@@ -29,13 +30,13 @@ This will return a list of jobs. Can be used with [[query parameters|JobMon-API#
 ## `POST /api/jobs`
 Installs a job in JobMon. Review [[Create A Job]] to learn how to create the job file. The only thing that is supported for this API call is a single upload file named "job". The jobmon.json file should contain all the required values to successfully create a new job.
 
-## `GET /api/jobs/{job ID}`
+## `GET /api/jobs/{job._id}`
 Gets the document for the requested job. This document will include a link to the download file for the job.
 
-## `PATCH /api/jobs/{job ID}`
+## `PATCH /api/jobs/{job._id}`
 Updates just the supplied values. The only field that can be updated is the `status` field. If any other fields need to be updated, re-upload the job with the corrected values.
 
-## `DELETE /api/jobs/{job ID}`
+## `DELETE /api/jobs/{job._id}`
 Removes the job, including any files, logs, instances, etc.
 
 
