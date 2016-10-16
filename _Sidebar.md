@@ -1,5 +1,5 @@
-* [Create A Job](Create-Job)
-* [JobMon API](JobMon-API)
+* [[Create A Job]]
+* [[JobMon API]]
     * [Installation](API-Install)
 * [JobMon Dashboard](JobMon-Dashboard)
 * [JobMon Agent](JobMon-Agent)
