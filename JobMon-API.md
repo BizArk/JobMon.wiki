@@ -2,12 +2,21 @@ The JobMon API is, in most cases, not intended to be used directly by your code.
 
 The JobMon API follows common REST principles. It has a strong naming convention, so if you are looking for a list of all the jobs, you would call `GET /api/jobs`, agents would be `GET /api/agents`, etc. To create a new job, you would call `POST /api/jobs` and send the necessary JSON in the body using the header `Content-Type=application/json`. To determine which JobMon entities support what HTTP methods, check out the individual sections.
 
+## The RESTful Verbs
+In keeping with the HTTP nature of the JobMon RESTful interface, the JobMon API uses the following verbs: GET, POST, PUT, PATCH, and DELETE. Check with the individual entities (below) to see how each one uses the verbs, but here is some basics.
+
+* **GET:** Used to fetch data. No data is changed as a result of this call. It can be used to query or fetch a single instance.
+* **POST:** Used to add a new record. It is expected that the entire entity document is submitted. You must include required fields (see each individual entity for required fields).
+* **PUT:** Similar to POST. The main difference is that it is used to update an existing document. Like POST, make sure you include the entire entity document.
+* **PATCH:** Used to update individual fields in an existing document. 
+* **DELETE:** Used to remove an existing document.
+
 ## The JobMon Entities:
-* [Job](Job): an automated task
-* [Agent](Agent): a server that can run JobMon jobs
-* [Install](Install): a job that is installed on an agent.
-* [Instance](Instance): a running job.
-* [Message](Message): a logged message.
+* [Job](Job): An automated task
+* [Agent](Agent): A server that can run JobMon jobs
+* [Install](Install): A job that is installed on an agent.
+* [Instance](Instance): A running job.
+* [Message](Message): A logged message.
 
 ## Queries
 Each JobMon entity supports the ability to query it. Using the `GET /api/xxx` call, you can pass a [MongoDB JSON query object](https://docs.mongodb.com/manual/tutorial/query-documents/) in order to query the database. Pass this query using the `q=...` parameter (make sure you URL encode the JSON object). 
