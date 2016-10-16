@@ -15,13 +15,13 @@ This will return a list of agents. Can be used with [[query parameters|JobMon-AP
 ## `POST /api/agents`
 Registers an agent in JobMon. 
 
-## `GET /api/agents/{agent ID}`
+## `GET /api/agents/{agent._id}`
 Gets the document for the requested agent. 
 
-## `PATCH /api/agents/{agent ID}`
+## `PATCH /api/agents/{agent._id}`
 Updates just the supplied values. The only fields that can be updated are the `enabled` and `hostDetails` fields. If any other fields need to be changed, remove the old agent and re-register the new one.
 
-## `DELETE /api/agents/{agent ID}`
+## `DELETE /api/agents/{agent._id}`
 Removes the agent.
 
 ## Custom Agent
