@@ -51,8 +51,8 @@ Instances are one of the more complex parts of JobMon. Here is the expected work
 1. The agent creates a new instance.
 1. The agent starts the job, passing in the instance ID.
 1. The job calls the server to acknowledge the instance.
-1. The job can log messages and get updates about the instance from the server. 
+1. The job can log messages and get updates about the instance from the server.
 1. Once the job is complete, it calls the server to mark the instance as complete.
- 
+
 * If the instance is created but not started, it will go into an error condition (amount of time configured by JobMon).
-* If the instance is started but not completed (amount of time configured by the job), it will go into an error condition. 
+* If the instance is started but not completed (amount of time configured by the job), it will go into an error condition.
