@@ -1,30 +1,41 @@
 A job in JobMon represents an automated task. A job can be any task that can be launched using a command-line. This includes scripts, executables, etc. If you can define a command-line for it, it can be a job.
 
-JobMon handles installation and execution of the job. To create a job, you need to create a zip file with a jobmon.json file in it, along with any other files that you want installed on the server that will run the job.
+## Job Schema
 
-## Example jobmon.json
+* **name:** Used by JobMon to identify a job. This field should not change between versions of the job. This field is not displayed. A GUID is recommended. *STRING*, *REQUIRED*, *UNIQUE*
+* **displayName:** The name that is displayed for this job. *STRING*, *REQUIRED*
+* **description:** A description of the job. *STRING*
+* **status:** Determines the status of the job. *ENUM* [`Enabled`, `Disabled`, `Error`], *REQUIRED*
+* **minLogLevel:** Determines what log messages are stored. *ENUM* [`Trace`, `Debug`, `Info`, `Warn`, `Error`, `Fatal`], *REQUIRED*
+* **maxInstances:** The maximum number of instances that can be running at a time. *INT*, *MIN=1*
+* **maxInstancesToKeep:** The maximum number of instances that will be stored. Oldest instance and associated logs will be deleted as new instances are created. *INT*, *MIN=1*
+* **maxTimeToCompleteInMinutes:** The maximum amount of time allowed for a job to run. *INT*, *MIN=1*
+* **autoComplete:** Determines what to do if the job runs for too long.  
+    `true`: Job marked as completed. It will continue to run until it stops, but should stop the next time it checks the server.  
+    `false` (default): the job will go into an error state.  *BOOLEAN*
+* **fileHash:** A hash of the last uploaded job file. Set by JobMon. *STRING*
+* **fileLastUpdated:** The last time the file was uploaded. Set by JobMon. *DATE*
 
-    {
-    	"name": "example",
-    	"displayName": "Example Job",
-    	"description": "An example job to demonstrate JobMon.",
-    	"status": "Enabled",
-    	"minLogLevel": "Info",
-    	"numberOfInstances": 1,
-    	"execute": {
-    		"path": "JobMonExampleJob.exe",
-    		"arguments": "/InstanceID {{InstanceID}} /JobMonApiUrl {{JobMonApiUrl}}"
-    	}
-    }
+## Job Status
+There are 3 possible values for job status. 
 
-## jobmon.json Fields
+* **Enabled:** The job can be started.
+* **Disabled:** The job cannot be started. Any running instances should shut down the next time they check the server.
+* **Error:** Something bad happened and the job should be reviewed before re-enabling it. This value should only be set by JobMon.
 
-* **name:** A unique identifier for the job. This is how JobMon identifies the job when it is being updated.
-* **displayName:** The name that is displayed in the JobMon dashboard.
-* **description:** A description of the job to display in the job details.
-* **status:** Determines if the job is enabled or not. Valid values are `Enabled` and `Disabled`.
-* **minLogLevel:** This value determines what logging level is stored. Valid values are `Trace`, `Debug`, `Info`, `Warn`, `Error`, and `Fatal`. 
-* **maxInstances:** The number of instances that can be running at a time.
-* **maxInstancesToKeep:** The maximum number of instances that are stored. Once this limit is exceeded, JobMon will remove the oldest instance. This is important to maintaining the performance of JobMon.
-* **maxTimeToCompleteInMinutes:** The maximum amount of time to allow an instance to run. The `autoComplete` field determines what happens once the instance has exceeded this limit.
-* **autoComplete:** If true, JobMon will set the instance that has run beyond `maxTimeToCompleteInMinutes` as completed. If false, the `status` will be set to `Error` and no more instances will start until somebody changes the status back to `Enabled`.
+## `GET /api/jobs`
+This will return a list of jobs. Can be used with [[query parameters|JobMon-API#queries]].
+
+## `POST /api/jobs`
+Installs a job in JobMon. Review [[Create A Job]] to learn how to create the job file. The only thing that is supported for this API call is a single upload file named "job". The jobmon.json file should contain all the required values to successfully create a new job.
+
+## `GET /api/jobs/{job ID}`
+Gets the document for the requested job. This document will include a link to the download file for the job.
+
+## `PATCH /api/jobs/{job ID}`
+Updates just the supplied values. The only field that can be updated is the `status` field. If any other fields need to be updated, re-upload the job with the corrected values.
+
+## `DELETE /api/jobs/{job ID}`
+Removes the job, including any files, logs, instances, etc.
+
+
