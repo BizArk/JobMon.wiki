@@ -27,8 +27,16 @@ There are 3 possible values for job status.
 ## `GET /api/jobs`
 This will return a list of jobs. Can be used with [[query parameters|JobMon-API#queries]].
 
+#### Possible Errors (status 400):
+* **QueryError:** Error returned by MongoDB due to a problem with the query.
+
 ## `POST /api/jobs`
 Installs a job in JobMon. Review [[Create A Job]] to learn how to create the job file. The only thing that is supported for this API call is a single upload file named "job". The jobmon.json file should contain all the required values to successfully create a new job.
+
+#### Possible Errors (status 400):
+* **FileMissing:** The Job file wasn't uploaded.
+* **InvalidJobFile:** The job file doesn't contain a jobmon.json file.
+* **CopyFile:** Unable to copy the job file to the download directory.
 
 ## `GET /api/jobs/{job._id}`
 Gets the document for the requested job. This document will include a link to the download file for the job.
