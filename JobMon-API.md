@@ -1,11 +1,11 @@
 The JobMon API is, in most cases, not intended to be used directly by your code. It is used by the [JobMon Dashboard](JobMon-Dashboard) which you can use to configure and monitor your jobs, the [JobMon Agent](JobMon-Agent) which is installed on any server you wish to run JobMon jobs, the [JobMon Scheduler](JobMon-Scheduler) which is used to identify when a job should be started and handles other necessary tasks for JobMon, and by the JobMon frameworks that you can reference in your code to make working with JobMon easier. If you do need to work directly with the JobMon API, this guide should help you understand it better.
 
 ## The JobMon Entities:
-* [Job](Job): An automated task
-* [Agent](Agent): A server that can run JobMon jobs
-* [Install](Install): A job that is installed on an agent.
-* [Instance](Instance): A running job.
-* [Message](Message): A logged message.
+* [[Job|JobMon API Job]]: An automated task
+* [[Agent|JobMon API Agent]]: A server that can run JobMon jobs
+* [[Install|JobMon API Install]]: A job that is installed on an agent.
+* [[Instance|JobMon API Instance]]: A running job.
+* [[Message|JobMon API Message]]: A logged message.
 
 ## RESTful Services
 The JobMon API follows common REST principles. It has a strong naming convention, so if you are looking for a list of all the jobs, you would call `GET /api/jobs`, agents would be `GET /api/agents`, etc. To determine which JobMon entities support what HTTP methods, check out the individual sections.
