@@ -16,3 +16,6 @@ This will return a list of messages. Can be used with [[query parameters|JobMon-
 
 #### Possible Errors (status 400):
 * **QueryError:** Error returned by MongoDB due to a problem with the query.
+
+
+**NOTE: Use `POST /api/instances/{instance._id}/logs` to log messages.
