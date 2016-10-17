@@ -18,4 +18,4 @@ This will return a list of messages. Can be used with [[query parameters|JobMon-
 * **QueryError:** Error returned by MongoDB due to a problem with the query.
 
 
-**NOTE: Use `POST /api/instances/{instance._id}/logs` to log messages.
+**NOTE:** Use `POST /api/instances/{instance._id}/logs` to log messages.
